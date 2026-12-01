@@ -166,24 +166,22 @@
 										{/if}
 										{if $author->getLocalizedBiography()}
 											<br/>
-											<a class="more_button" data-toggle="modal" data-target="#modalAuthorBio-{$number}">
+											<a class="more_button" href="#modalAuthorBio-{$number}" data-bs-toggle="modal" role="button">
 												{translate key="plugins.themes.classic.biography"}
 											</a>
 											{* author's biography *}
-											<div class="modal fade" id="modalAuthorBio-{$number}" tabindex="-1" role="dialog" aria-labelledby="modalAuthorBioTitle" aria-hidden="true">
+											<div class="modal fade" id="modalAuthorBio-{$number}" tabindex="-1" role="dialog" aria-labelledby="modalAuthorBioTitle-{$number}" aria-hidden="true">
 												<div class="modal-dialog" role="document">
 													<div class="modal-content">
 														<div class="modal-header">
-															<h5 class="modal-title" id="modalAuthorBioTitle">{translate key="submission.authorBiography"}</h5>
-															<button type="button" class="close" data-dismiss="modal" aria-label="{translate|escape key="common.close"}">
-																<span aria-hidden="true">&times;</span>
-															</button>
+															<h5 class="modal-title" id="modalAuthorBioTitle-{$number}">{translate key="submission.authorBiography"}</h5>
+															<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}"></button>
 														</div>
 														<div class="modal-body">
 															{$author->getLocalizedBiography()|strip_unsafe_html}
 														</div>
 														<div class="modal-footer">
-															<button type="button" class="btn btn-primary" data-dismiss="modal">{translate key="plugins.themes.classic.close"}</button>
+															<button type="button" class="btn btn-primary" data-bs-dismiss="modal">{translate key="plugins.themes.classic.close"}</button>
 														</div>
 													</div>
 												</div>
@@ -373,7 +371,7 @@
 					{/if}
 					{* License terms modal. Show only if license url is absent *}
 					{if $licenseTerms && !$licenseUrl}
-						<a class="more_button" data-toggle="modal" data-target="#copyrightModal">
+						<a class="more_button" href="#copyrightModal" data-bs-toggle="modal" role="button">
 							{translate key="about.copyrightNotice"}
 						</a>
 						<div class="modal fade" id="copyrightModal" tabindex="-1" role="dialog" aria-labelledby="copyrightModalTitle" aria-hidden="true">
@@ -381,15 +379,13 @@
 								<div class="modal-content">
 									<div class="modal-header">
 										<h5 class="modal-title" id="copyrightModalTitle">{translate key="about.copyrightNotice"}</h5>
-										<button type="button" class="close" data-dismiss="modal" aria-label="{translate|escape key="common.close"}">
-											<span aria-hidden="true">&times;</span>
-										</button>
+										<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}"></button>
 									</div>
 									<div class="modal-body">
 										{$licenseTerms|strip_unsafe_html}
 									</div>
 									<div class="modal-footer">
-										<button type="button" class="btn btn-primary" data-dismiss="modal">{translate key="plugins.themes.classic.close"}</button>
+										<button type="button" class="btn btn-primary" data-bs-dismiss="modal">{translate key="plugins.themes.classic.close"}</button>
 									</div>
 								</div>
 							</div>
