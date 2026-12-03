@@ -164,6 +164,11 @@
 											{/foreach}
 											<br/>
 										{/if}
+										{assign var=authorUserGroup value=$userGroupsById[$author->getData('userGroupId')]}
+										{if $authorUserGroup->showTitle}
+											<span class="additional-author-user-group">{$authorUserGroup->getLocalizedData('name')|escape}</span>
+											<br/>
+										{/if}
 										{if $author->getLocalizedBiography()}
 											<br/>
 											<a class="more_button" href="#modalAuthorBio-{$number}" data-bs-toggle="modal" role="button">

@@ -30,7 +30,7 @@
 	{/if}
 
 	{if $showJournalSummary && $currentJournal->getLocalizedDescription()}
-		<section class="container journal_summary"{if $homepageImage}style="color: #FFF"{/if}>
+		<section class="container-fluid journal_summary"{if $homepageImage}style="color: #FFF"{/if}>
 			<h2>{translate key="navigation.about"}</h2>
 			{$currentJournal->getLocalizedDescription()}
 		</section>
