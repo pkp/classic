@@ -164,6 +164,17 @@
 											{/foreach}
 											<br/>
 										{/if}
+										{if $author->getLocalizedContributorRoleNames()}
+											<span class="additional-author-contributor-roles">
+												{foreach $author->getLocalizedContributorRoleNames() as $contributorRoleName}
+													{strip}
+													{$contributorRoleName|escape}
+													{if !$contributorRoleName@last}{translate key="common.commaListSeparator"}{/if}
+													{/strip}
+												{/foreach}
+											</span>
+											<br/>
+										{/if}
 										{if $author->getLocalizedBiography()}
 											<br/>
 											<a class="more_button" href="#modalAuthorBio-{$number}" data-bs-toggle="modal" role="button">
