@@ -15,7 +15,7 @@
 
 		{if $about}
 			<div class="about_site">
-				{$about|nl2br}
+				{$about}
 			</div>
 		{/if}
 
@@ -35,7 +35,7 @@
 							<div class="index-site-journal-header">
 								<h3>
 									<a href="{$url|escape}" rel="bookmark">
-										{$journal->getLocalizedName()}
+										{$journal->getLocalizedName()|escape}
 									</a>
 								</h3>
 							</div>
@@ -50,7 +50,7 @@
 
 							{if $description}
 								<div class="index-site-journal-description{if !$thumb} full-width{/if}">
-									{$description|nl2br}
+									{$description}
 								</div>
 							{/if}
 
