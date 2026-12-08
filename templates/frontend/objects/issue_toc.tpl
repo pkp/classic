@@ -37,8 +37,10 @@
 						{$issueDescription}
 					</div>
 				{elseif $requestedPage|escape !== "issue"}
+					{* Cut at 800 characters, going back to a space only if there's one in the last 100 characters (e.g. not in Chinese or Japanese text) *}
+					{assign var=issueDescriptionShort value=$issueDescriptionText|String_substr:0:801|regex_replace:'/\s+\S{0,100}$/u':''|String_substr:0:800}
 					<div class="description_text">
-						{$issueDescriptionText|truncate:800:''|escape}<span
+						{$issueDescriptionShort|escape}<span
 								class="three_dots">...</span>
 						<a class="more_button"
 						   href="{url router=PKP\core\PKPApplication::ROUTE_PAGE op="view" page="issue" path=$issue->getBestIssueId()}">
