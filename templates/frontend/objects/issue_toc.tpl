@@ -30,16 +30,18 @@
 			<div class="description">
 				<h3 class="description_label">{translate key="plugins.themes.classic.issueDescription"}</h3>
 				{assign var=issueDescription value=$issue->getLocalizedDescription()|strip_unsafe_html}
-				{if $issueDescription|strlen < 800}
+				{* Plain text for the shortened description: keep a space between blocks, but don't add one around inline tags *}
+				{assign var=issueDescriptionText value=$issueDescription|regex_replace:'#</(p|div|li|h[1-6]|blockquote|td|th)>|<br\s*/?>#i':' '|strip_tags:false|unescape:"entity"|regex_replace:'/\s+/u':' '|trim}
+				{if $issueDescriptionText|count_characters:true <= 800}
 					<div class="description_text">
 						{$issueDescription}
 					</div>
 				{elseif $requestedPage|escape !== "issue"}
 					<div class="description_text">
-						{$issueDescription|substr:0:800|mb_convert_encoding:'UTF-8'|replace:'?':''}<span
+						{$issueDescriptionText|truncate:800:''|escape}<span
 								class="three_dots">...</span>
 						<a class="more_button"
-						   href="{url op="view" page="issue" path=$issue->getBestIssueId()}">
+						   href="{url router=PKP\core\PKPApplication::ROUTE_PAGE op="view" page="issue" path=$issue->getBestIssueId()}">
 							{translate key="plugins.themes.classic.more"}
 						</a>
 					</div>
@@ -55,7 +57,7 @@
 		{assign var=issueCover value=$issue->getLocalizedCoverImageUrl()}
 		{if $issueCover}
 			<div class="issue_cover_block{if !$issue->hasDescription()} align-left{/if}">
-				<a href="{url op="view" page="issue" path=$issue->getBestIssueId()}">
+				<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE op="view" page="issue" path=$issue->getBestIssueId()}">
 					<img class="cover_image"
 					     src="{$issueCover|escape}" {if $issue->getLocalizedCoverImageAltText() != ''}alt="{$issue->getLocalizedCoverImageAltText()|escape}"{else}alt=""{/if}>
 				</a>
@@ -99,6 +101,18 @@
 			<a href="{$doiUrl|escape}">
 				{$doiUrl}
 			</a>
+		</span>
+	</div>
+{/if}
+
+{* Published date *}
+{if $includeIssuePublishDate && $issue->getDatePublished()}
+	<div class="published">
+		<span class="label">
+			{translate key="submissions.published"}:
+		</span>
+		<span class="value">
+			{$issue->getDatePublished()|date_format:$dateFormatShort}
 		</span>
 	</div>
 {/if}
