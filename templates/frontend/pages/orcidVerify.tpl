@@ -13,9 +13,6 @@
 <main class="page page_message page_orcid-profile">
 	<div class="container-fluid container-page container-narrow">
 		{include file="frontend/components/headings.tpl" currentTitleKey="orcid.verify.title"}
-		<h2>
-			{translate key="orcid.verify.title"}
-		</h2>
 		<div class="orcid-profile-block">
 		{if $verifySuccess}
 			<p>
@@ -50,7 +47,7 @@
 				{elseif $duplicateOrcid}
 					{translate key="orcid.verify.duplicateOrcid"}
 				{elseif $denied}
-					{translate key="orcid.authDenied"}
+					{translate key="orcid.verify.denied"}
 				{elseif $authFailure}
 					{translate key="orcid.authFailure"}
 				{else}
