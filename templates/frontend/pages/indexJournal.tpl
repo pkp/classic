@@ -88,7 +88,7 @@
 						</p>
 					{/if}
 				</header>
-				{include file="frontend/objects/issue_toc.tpl"}
+				{include file="frontend/objects/issue_toc.tpl" includeIssuePublishDate=false}
 			</section>
 		{/if}
 
