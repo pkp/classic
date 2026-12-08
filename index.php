@@ -12,6 +12,6 @@
  *
  */
 
-require_once('ClassicThemePlugin.inc.php');
+require_once('ClassicThemePlugin.php');
 
 return new ClassicThemePlugin();
