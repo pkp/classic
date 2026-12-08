@@ -84,8 +84,8 @@
 								{foreach from=$reviewerUserGroups[$contextId] item=userGroup}
 									{if $userGroup->permitSelfRegistration}
 										{assign var="userGroupId" value=$userGroup->id}
-										<input id="checkbox-reviewer-interests" class="custom-control-input" type="checkbox" name="reviewerGroup[{$userGroupId}]" value="1"{if in_array($userGroupId, $userGroupIds)} checked="checked"{/if}>
-										<label class="custom-control-label" for="checkbox-reviewer-interests">
+										<input id="checkbox-reviewer-interests-{$userGroupId}" class="custom-control-input" type="checkbox" name="reviewerGroup[{$userGroupId}]" value="1"{if in_array($userGroupId, $userGroupIds)} checked="checked"{/if}>
+										<label class="custom-control-label" for="checkbox-reviewer-interests-{$userGroupId}">
 											{translate key=$checkboxLocaleKey userGroup=$userGroup->getLocalizedData('name')}
 										</label>
 									{/if}

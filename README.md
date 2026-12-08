@@ -1,7 +1,5 @@
 # Classic Theme
-An official theme for [OJS 3.1.1+](https://pkp.sfu.ca/ojs/)
-
-Current version classic v.1.1.2
+An official theme for [OJS 3](https://pkp.sfu.ca/ojs/)
 
 This theme was developed and is maintained by the [Public Knowledge Project](https://pkp.sfu.ca/).
 
@@ -36,6 +34,16 @@ Note that the main branch can contain code that will not be shipped to the stabl
 * Classic theme version 1.1.0 is compatible with OJS 3.3.0.
 * Classic theme version 1.1.1 is compatible with OJS 3.3.0.
 * Classic theme version 1.1.2 is compatible with OJS 3.4.0.
+* Classic theme version 1.1.3 is compatible with OJS 3.5.0.
+
+Each OJS version has its own branch of the theme:
+
+| Branch | OJS version |
+| --- | --- |
+| `main` | Development version of OJS (not for production) |
+| `stable-3_5_0` | OJS 3.5.0 |
+| `stable-3_4_0` | OJS 3.4.0 |
+| `stable-3_3_0` | OJS 3.3.0 |
 
 ## Contributors
 Classic theme was designed and developed by Sophy Ouch ([@sssoz](https://github.com/sssoz)), Vitalii Bezsheiko ([@Vitaliy-1](https://github.com/Vitaliy-1)), John Willinsky, and Kevin Stranack.
@@ -83,3 +91,5 @@ For technical question regarding the theme (bugs, enhancements, etc.), please op
 This plugin is licensed under the GNU General Public License. See the file LICENSE for the complete terms of this license.
 
 The Cardo and Montserrat fonts are distributed under the terms of the [Open Font License](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL).
+
+The bundled [Bootstrap](https://getbootstrap.com/), [Popper](https://popper.js.org/) and [Ionicons](https://ionic.io/ionicons) libraries are distributed under the terms of the [MIT License](https://opensource.org/licenses/MIT).
