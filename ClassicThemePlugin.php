@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @file plugins/themes/traditional/ClassicThemePlugin.inc.php
+ * @file plugins/themes/classic/ClassicThemePlugin.php
  *
  * Copyright (c) 2014-2026 Simon Fraser University
  * Copyright (c) 2003-2026 John Willinsky
