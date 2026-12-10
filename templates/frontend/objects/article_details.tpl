@@ -380,8 +380,8 @@
 							</a>
 						{/if}
 					{/if}
-					{* License terms modal. Show only if license url is absent *}
-					{if $licenseTerms && !$licenseUrl}
+					{* License terms modal *}
+					{if $licenseTerms}
 						<a class="more_button" href="#copyrightModal" data-bs-toggle="modal" role="button">
 							{translate key="about.copyrightNotice"}
 						</a>
