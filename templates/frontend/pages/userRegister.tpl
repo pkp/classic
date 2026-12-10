@@ -42,8 +42,8 @@
 					<div class="fields">
 						{if $currentContext->getData('privacyStatement')}
 							<div class="custom-control custom-checkbox optin optin-privacy">
-								<input type="checkbox" class="custom-control-input" id="privacyConsent" name="privacyConsent" value="1"{if $privacyConsent} checked="checked"{/if}>
-								<label class="custom-control-label" for="privacyConsent">
+								<input type="checkbox" class="custom-control-input" id="dataCollectionCheck" name="privacyConsent" value="1"{if $privacyConsent} checked="checked"{/if}>
+								<label class="custom-control-label" for="dataCollectionCheck">
 									{capture assign="privacyUrl"}{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="privacy"}{/capture}
 									{translate key="user.register.form.privacyConsent" privacyUrl=$privacyUrl}
 								</label>
