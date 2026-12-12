@@ -69,8 +69,7 @@ class ClassicThemePlugin extends ThemePlugin
 
         // Calculate secondary colour based on user’s primary colour choice
         $additionalLessVariables = [];
-        $primaryColor = $this->getOption('primaryColor');
-        if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', (string) $primaryColor)) $primaryColor = '#ffd120'; // pkp/pkp-lib#11974
+        $primaryColor = $this->getSixDigitColour($this->getOption('primaryColor')) ?? '#ffd120'; // pkp/pkp-lib#11974
         if ($primaryColor !== '#ffd120') {
             $additionalLessVariables[] = '
 				@primary-colour:' . $primaryColor . ';
@@ -121,8 +120,24 @@ class ClassicThemePlugin extends ThemePlugin
     /** @see ThemePlugin::saveOption */
     public function saveOption($name, $value, $contextId = null) {
         // Validate the base colour setting value.
-        if ($name == 'primaryColor' && !preg_match('/^#[0-9a-fA-F]{1,6}$/', $value)) $value = null; // pkp/pkp-lib#11974
+        if ($name == 'primaryColor') $value = $this->getSixDigitColour($value); // pkp/pkp-lib#11974
         parent::saveOption($name, $value, $contextId);
+    }
+
+    /**
+     * Get a hex colour in its six-digit form, expanding a three-digit one
+     * (#fff to #ffffff), as isColourDark() only reads six digits
+     *
+     * @return ?string The colour, or null if it isn't a three- or six-digit hex colour
+     */
+    private function getSixDigitColour(mixed $colour): ?string
+    {
+        if (!is_string($colour) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/D', $colour)) {
+            return null;
+        }
+        return strlen($colour) === 4
+            ? '#' . $colour[1] . $colour[1] . $colour[2] . $colour[2] . $colour[3] . $colour[3]
+            : $colour;
     }
 
     public function getDisplayName(): string
