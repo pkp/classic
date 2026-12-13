@@ -47,7 +47,7 @@
 		{/if}
 
 		{* Announcements *}
-		{if $numAnnouncementsHomepage && $announcements|@count}
+		{if $numAnnouncementsHomepage && $announcements && $announcements|@count}
 			<section class="announcements">
 				<h2>{translate key="announcement.announcements"}</h2>
 				<div class="row">

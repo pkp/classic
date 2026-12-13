@@ -6,7 +6,7 @@
 			</h3>
 			<div class="citation_format_value">
 				<div id="citationOutput" role="region" aria-live="polite">
-                    {$citation}
+                    {$citation|strip_unsafe_html}
 				</div>
 				<div class="citation_formats dropdown">
 					<button class="btn btn-primary" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true"
