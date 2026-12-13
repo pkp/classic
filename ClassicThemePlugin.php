@@ -13,6 +13,7 @@
  * @brief Classic theme
  */
 
+use APP\journal\enums\JournalContentOption;
 use APP\publication\Publication;
 use PKP\plugins\Hook;
 use PKP\plugins\ThemePlugin;
@@ -44,6 +45,13 @@ class ClassicThemePlugin extends ThemePlugin
                 ],
             ],
             'default' => 0,
+        ]);
+
+        $this->addOption('journalContentOrganization', 'FieldOptions', [
+            'label' => __('manager.setup.journalContentOrganization'),
+            'description' => __('manager.setup.journalContentOrganization.description'),
+            'options' => JournalContentOption::getOptions(),
+            'default' => JournalContentOption::default(),
         ]);
 
         // Add usage stats display options

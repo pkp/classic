@@ -42,6 +42,10 @@
 
 	<div class="container-fluid container-page">
 
+		{if $categories && $categories->count()}
+			{include file="frontend/components/categoryHeader.tpl" categories=$categories}
+		{/if}
+
 		{* Announcements *}
 		{if $numAnnouncementsHomepage && $announcements|@count}
 			<section class="announcements">
@@ -62,6 +66,11 @@
 		{/if}
 
 		{call_hook name="Templates::Index::journal"}
+
+		{* Latest published articles *}
+		{if $publishedPublications && $publishedPublications->count()}
+			{include file="frontend/objects/latest_article.tpl" articles=$publishedPublications heading="h2"}
+		{/if}
 
 		{* Latest issue *}
 		{if $issue}
