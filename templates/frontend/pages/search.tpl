@@ -8,7 +8,6 @@
  * @brief Display the page to search and view search results.
  *
  * @uses $query Value of the primary search query
- * @uses $authors Value of the authors search filter
  * @uses $dateFrom Value of the date from search filter (published after).
  *  Value is a single string: YYYY-MM-DD HH:MM:SS
  * @uses $dateTo Value of the date to search filter (published before).
@@ -24,7 +23,7 @@
 
 		{include file="frontend/components/headings.tpl" currentTitleKey="common.search"}
 
-		{capture name="searchFormUrl"}{url op="search" escape=false}{/capture}
+		{capture name="searchFormUrl"}{url op="search" path=\APP\core\Application::get()->getRequest()->getRequestedArgs() escape=false}{/capture}
 		{assign var=formUrlParameters value=[]}{* Prevent Smarty warning *}
 		{$smarty.capture.searchFormUrl|parse_url:$smarty.const.PHP_URL_QUERY|default:""|parse_str:$formUrlParameters}
 		<div class="row">
@@ -63,10 +62,6 @@
 						{html_select_date prefix="dateTo" time=$dateTo start_year=$yearStart end_year=$yearEnd year_empty="" month_empty="" day_empty="" field_order="YMD"}
 					</div>
 
-					<div class="filter-authors">
-						<input type="text" class="form-control" for="authors" name="authors" value="{$authors|escape}" placeholder="{translate key="search.author"}">
-					</div>
-
 					{if $searchableContexts}
 						<div class="search-form-label">
 							<label for="searchContext">{translate key="search.journal"}</label>
@@ -95,17 +90,18 @@
 		{call_hook name="Templates::Search::SearchResults::PreResults"}
 
 		{* Search results, finally! *}
-		{if !$results->wasEmpty()}
+		{assign var="count" value=$results->count()}
+		{if $count}
 
 			<div class="search_results">
-				{iterate from=results item=result}
-					{include file="frontend/objects/article_summary.tpl" headingLevel="2" article=$result.publishedSubmission journal=$result.journal showDatePublished=true hideGalleys=true}
-				{/iterate}
+				{foreach from=$results item=result}
+					{include file="frontend/objects/article_summary.tpl" headingLevel="2" article=$result.submission journal=$result.context showDatePublished=true hideGalleys=true}
+				{/foreach}
 			</div>
 		{/if}
 
 		{* No results found *}
-		{if $results->wasEmpty()}
+		{if $count == 0}
 			<div class="row">
 				<div class="search-notifications col-sm-10 offset-sm-1 col-md-8 offset-md-2">
 					{if $error}
@@ -123,7 +119,7 @@
 					<span>{page_info iterator=$results}</span>
 				</div>
 				<div class="search-pagination-numbers">
-					{page_links anchor="results" iterator=$results name="search" query=$query searchJournal=$searchJournal authors=$authors title=$title abstract=$abstract galleyFullText=$galleyFullText discipline=$discipline subject=$subject type=$type coverage=$coverage indexTerms=$indexTerms dateFromMonth=$dateFromMonth dateFromDay=$dateFromDay dateFromYear=$dateFromYear dateToMonth=$dateToMonth dateToDay=$dateToDay dateToYear=$dateToYear orderBy=$orderBy orderDir=$orderDir}
+					{page_links anchor="results" iterator=$results name="search" query=$query searchContext=$searchContext dateFromMonth=$dateFromMonth dateFromDay=$dateFromDay dateFromYear=$dateFromYear dateToMonth=$dateToMonth dateToDay=$dateToDay dateToYear=$dateToYear orderBy=$orderBy orderDir=$orderDir}
 				</div>
 			</div>
 		{/if}

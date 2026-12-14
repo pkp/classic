@@ -105,6 +105,14 @@ select {
 	border-color: #000;
 }
 
+// Keep the theme's colours on a disabled button, which Bootstrap would make blue
+.btn-primary:disabled,
+.btn-primary.disabled {
+	background-color: @primary-colour;
+	border-color: @contrast-colour;
+	color: @contrast-colour;
+}
+
 .btn-secondary {
 	&:extend(.btn);
 	background-color: #FFF;

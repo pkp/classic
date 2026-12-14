@@ -15,20 +15,24 @@
 			{if !$navigationMenuItemAssignment->navigationMenuItem->getIsDisplayed()}
 				{continue}
 			{/if}
+			{assign var=navigationMenuItemUrl value=$navigationMenuItemAssignment->navigationMenuItem->getUrl()}
+			{assign var=navigationMenuItemPath value=$navigationMenuItemUrl|regex_replace:"/[\?#].*$/":""}
 			{if !empty($navigationMenuItemAssignment->children)}
 				{assign var=navItemType value=$navigationMenuItemAssignment->navigationMenuItem->getType()|escape}
 				<li class="{$liClass|escape} nav-item dropdown">
 					<a{if $navItemType === "NMI_TYPE_USER_DASHBOARD"} id="user-dashboard-link"{/if}
 							class="nav-link dropdown-toggle{if !($languageToggleLocales && $languageToggleLocales|@count > 1)} locales-toggle-off{/if}"
-							href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()}" role="button"
+							href="{$navigationMenuItemUrl}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if} role="button"
 							data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 						{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
 					</a>
 					<div class="navigation-dropdown dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
 						{foreach key=childField item=childNavigationMenuItemAssignment from=$navigationMenuItemAssignment->children}
 							{if $childNavigationMenuItemAssignment->navigationMenuItem->getIsDisplayed()}
+								{assign var=childNavigationMenuItemUrl value=$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()}
+								{assign var=childNavigationMenuItemPath value=$childNavigationMenuItemUrl|regex_replace:"/[\?#].*$/":""}
 								<a class="{$liClass|escape} dropdown-item"
-								   href="{$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()}">
+								   href="{$childNavigationMenuItemUrl}"{if $childNavigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
 									{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
 								</a>
 							{/if}
@@ -38,7 +42,7 @@
 			{else}
 				<li class="{$liClass|escape} nav-item">
 					<a class="nav-link"
-					   href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()}">{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}</a>
+					   href="{$navigationMenuItemUrl}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}</a>
 				</li>
 			{/if}
 		{/foreach}
