@@ -42,7 +42,7 @@
 			{else}
 				<li class="{$liClass|escape} nav-item">
 					<a class="nav-link"
-					   href="{$navigationMenuItemUrl}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}</a>
+					   href="{$navigationMenuItemUrl|escape}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}</a>
 				</li>
 			{/if}
 		{/foreach}
