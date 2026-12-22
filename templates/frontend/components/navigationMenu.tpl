@@ -38,7 +38,7 @@
 			{else}
 				<li class="{$liClass|escape} nav-item">
 					<a class="nav-link"
-					   href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()}">{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}</a>
+					   href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()|escape}">{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}</a>
 				</li>
 			{/if}
 		{/foreach}
