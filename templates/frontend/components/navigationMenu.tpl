@@ -22,9 +22,9 @@
 				<li class="{$liClass|escape} nav-item dropdown">
 					<a{if $navItemType === "NMI_TYPE_USER_DASHBOARD"} id="user-dashboard-link"{/if}
 							class="nav-link dropdown-toggle{if !($languageToggleLocales && $languageToggleLocales|@count > 1)} locales-toggle-off{/if}"
-							href="{$navigationMenuItemUrl}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if} role="button"
+							href="{$navigationMenuItemUrl|escape}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if} role="button"
 							data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-						{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+						{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 					</a>
 					<div class="navigation-dropdown dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
 						{foreach key=childField item=childNavigationMenuItemAssignment from=$navigationMenuItemAssignment->children}
@@ -32,8 +32,8 @@
 								{assign var=childNavigationMenuItemUrl value=$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()}
 								{assign var=childNavigationMenuItemPath value=$childNavigationMenuItemUrl|regex_replace:"/[\?#].*$/":""}
 								<a class="{$liClass|escape} dropdown-item"
-								   href="{$childNavigationMenuItemUrl}"{if $childNavigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
-									{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+								   href="{$childNavigationMenuItemUrl|escape}"{if $childNavigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
+									{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 								</a>
 							{/if}
 						{/foreach}
